@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JoyWorld (Early Access) – Google Play</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#202124;--surface:#303134;--surface2:#3c4043;--surface3:#5f6368;
+  --text:#e8eaed;--text2:#bdc1c6;--text3:#9aa0a6;
+  --blue:#8ab4f8;--blue2:#aecbfa;
+  --green:#34a853;--green-light:#81c995;--green-bg:#1e3a2a;
+  --border:#3c4043;--hover:#3c404388;
+  --gold:#fdd663;--amber:#fa903e;
+}
+body{font-family:'Roboto',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ─── TOPBAR ─── */
+.topbar{position:sticky;top:0;z-index:300;background:#202124;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:10px 16px}
+.play-mark{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-family:'Google Sans',sans-serif;font-size:18px;font-weight:500;white-space:nowrap}
+.play-mark svg{width:24px;height:24px;flex-shrink:0}
+.search-wrap{flex:1;position:relative;max-width:640px}
+.search-wrap input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:9px 44px 9px 18px;color:var(--text);font-size:14px;font-family:'Roboto',sans-serif;outline:none}
+.search-wrap input::placeholder{color:var(--text3)}
+.search-wrap input:focus{background:var(--surface2)}
+.s-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:18px}
+.topbar-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:transparent;border:none;color:var(--text2);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.icon-btn:hover{background:var(--hover)}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#1a73e8);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;flex-shrink:0}
+
+/* ─── NAV ─── */
+.nav-tabs{display:flex;padding:0 8px;background:var(--bg);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:14px 16px;font-size:14px;font-weight:500;color:var(--text3);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;font-family:'Google Sans',sans-serif}
+.nav-tab:hover{color:var(--text2)}
+.nav-tab.active{color:var(--blue);border-color:var(--blue)}
+
+/* ─── PAGE ─── */
+.page{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+.two-col{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:720px){.two-col{grid-template-columns:1fr}}
+
+/* ─── APP HEADER ─── */
+.app-top{display:flex;gap:20px;align-items:flex-start;margin-bottom:20px}
+.app-icon{width:112px;height:112px;flex-shrink:0;border-radius:24px;background:linear-gradient(135deg,#1b5e20 0%,#2e7d32 55%,#0d47a1 100%);display:flex;align-items:center;justify-content:center;font-size:58px;border:1px solid #ffffff1a;box-shadow:0 4px 20px #0006}
+.app-meta{flex:1;min-width:0}
+.dev-name{font-size:14px;color:var(--blue);font-weight:500;margin-bottom:6px;cursor:pointer;display:inline-block}
+.dev-name:hover{text-decoration:underline}
+.app-name{font-family:'Google Sans',sans-serif;font-size:26px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:10px}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.pegi-box{background:#388e3c;color:#fff;font-size:13px;font-weight:700;width:28px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.pegi-lbl{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:4px}
+.early-chip{display:inline-flex;align-items:center;gap:5px;background:#1565c022;border:1px solid #1565c055;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:500;color:var(--blue2)}
+
+/* ─── BUTTONS ─── */
+.action-row{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+
+/* normal state */
+.btn-install{
+  flex:1;min-width:180px;max-width:320px;
+  padding:13px 32px;border-radius:100px;border:none;
+  background:var(--blue);color:#202124;
+  font-size:14px;font-weight:700;font-family:'Google Sans',sans-serif;
+  cursor:pointer;transition:all .2s;position:relative;overflow:hidden;
+}
+.btn-install:hover{opacity:.9;transform:scale(1.02)}
+/* installed state */
+.btn-install.installed{
+  background:var(--green)!important;color:#fff!important;
+  animation:installPop .3s ease;
+}
+@keyframes installPop{0%{transform:scale(.95)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+.btn-wish{padding:13px 18px;border-radius:100px;border:1px solid var(--surface3);background:transparent;color:var(--blue2);font-size:14px;font-weight:500;font-family:'Google Sans',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s}
+.btn-wish:hover{background:var(--hover)}
+
+/* ─── NOTICE ─── */
+.ea-banner{display:flex;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:24px;align-items:flex-start}
+.ea-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.ea-text{font-size:13px;color:var(--text2);line-height:1.6}
+.ea-link{color:var(--blue);cursor:pointer;font-weight:500}
+.ea-link:hover{text-decoration:underline}
+
+/* ─── STATS ─── */
+.stats-row{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:28px}
+.stat{flex:1;padding:14px 8px;text-align:center;background:var(--surface);border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-top{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;font-family:'Google Sans',sans-serif}
+.stat-bot{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.4px}
+
+/* ─── SECTION HEAD ─── */
+.sec-head{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+
+/* ─── SCREENSHOTS GRID ─── */
+.ss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:32px}
+.ss-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;aspect-ratio:9/16}
+.ss-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px #0008}
+
+/* install overlay on card */
+.ss-install-btn{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  background:var(--blue);color:#202124;
+  border:none;border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:700;
+  font-family:'Google Sans',sans-serif;cursor:pointer;
+  white-space:nowrap;transition:all .2s;
+  box-shadow:0 2px 12px #0006;
+  z-index:10;
+}
+.ss-install-btn:hover{background:#aecbfa;transform:translateX(-50%) scale(1.05)}
+.ss-install-btn.installed{background:var(--green)!important;color:#fff!important}
+
+/* Screenshot backgrounds */
+.ss-green{background:linear-gradient(180deg,#1b5e20 0%,#2e7d32 100%)}
+.ss-brown{background:#3e2723}
+.ss-farm{background:linear-gradient(180deg,#64b5f6 0%,#b2dfdb 45%,#81c784 65%,#4caf50 100%)}
+.ss-volcano{background:linear-gradient(180deg,#6a1b9a 0%,#880e4f 35%,#8d1a1a 60%,#4e342e 100%)}
+.ss-inv{background:#3e2000}
+
+/* shared mini hud */
+.mhud{background:#2a1500ee;padding:5px 7px;display:flex;gap:4px;border-bottom:1px solid #ff980033;flex-shrink:0}
+.mhud span{font-size:6.5px;font-weight:700;color:#ffd700;background:#1a0a00;border-radius:8px;padding:2px 5px;white-space:nowrap}
+.mtoolbar{position:absolute;bottom:0;left:0;right:0;background:#2a1500ee;padding:5px;display:flex;gap:4px;justify-content:center;border-top:1px solid #ff980033}
+.mtool{font-size:15px;background:#5d4037;border-radius:6px;padding:3px 4px}
+.m-btn{border-radius:6px;padding:5px 7px;font-size:6.5px;font-weight:800;margin-bottom:3px;display:block}
+
+/* ─── DESCRIPTION ─── */
+.desc-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:24px;font-size:14px;color:var(--text2);line-height:1.7}
+.desc-box ul{padding-left:18px;margin:10px 0}
+.desc-box li{margin-bottom:5px}
+.read-more-btn{color:var(--blue);cursor:pointer;font-weight:500;font-size:13px;background:none;border:none;padding:4px 0 0;font-family:'Roboto',sans-serif;display:block}
+
+/* ─── INFO CARD ─── */
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--border);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.ik{color:var(--text3)}
+.iv{color:var(--text);font-weight:500;text-align:right;padding-left:12px;font-size:12px;word-break:break-all}
+
+/* ─── SIDEBAR ─── */
+.sidebar-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;position:sticky;top:72px}
+.si-icon{width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,#1b5e20,#2e7d32 55%,#0d47a1);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 12px;border:1px solid #ffffff1a}
+.si-name{font-family:'Google Sans',sans-serif;font-size:14px;font-weight:700;color:var(--text);text-align:center;margin-bottom:4px}
+.si-dev{font-size:12px;color:var(--blue);text-align:center;margin-bottom:14px;cursor:pointer}
+.si-btn{width:100%;padding:11px;border-radius:100px;border:none;background:var(--blue);color:#202124;font-size:14px;font-weight:700;font-family:'Google Sans',sans-serif;cursor:pointer;margin-bottom:10px;transition:all .2s}
+.si-btn:hover{opacity:.9}
+.si-btn.installed{background:var(--green)!important;color:#fff!important}
+.si-meta{font-size:11px;color:var(--text3);text-align:center;line-height:1.8}
+.si-meta b{color:var(--text2)}
+
+/* ─── DOWNLOAD PROGRESS OVERLAY ─── */
+.dl-overlay{
+  position:fixed;inset:0;background:#000000bb;
+  z-index:9999;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+  backdrop-filter:blur(4px);
+}
+.dl-overlay.open{opacity:1;pointer-events:all}
+.dl-sheet{
+  background:#303134;border-radius:20px;padding:28px 28px 22px;
+  max-width:400px;width:90%;
+  transform:translateY(20px);transition:transform .3s;
+  border:1px solid var(--border);
+}
+.dl-overlay.open .dl-sheet{transform:translateY(0)}
+.dl-header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.dl-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#1b5e20,#2e7d32 55%,#0d47a1);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;border:1px solid #ffffff1a}
+.dl-title{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;color:var(--text)}
+.dl-dev{font-size:12px;color:var(--text3);margin-top:2px}
+.dl-size{font-size:12px;color:var(--text3);margin-top:1px}
+
+/* progress bar */
+.dl-progress-wrap{background:var(--surface2);border-radius:100px;height:6px;overflow:hidden;margin-bottom:10px}
+.dl-progress-bar{height:100%;width:0%;background:var(--blue);border-radius:100px;transition:width .08s linear}
+.dl-progress-bar.done{background:var(--green)}
+.dl-status{font-size:13px;color:var(--text2);margin-bottom:18px;text-align:center;min-height:20px}
+
+/* success state */
+.dl-success{display:none;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
+.dl-success.show{display:flex}
+.dl-check{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--green-bg);border:2px solid var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;animation:popIn .4s cubic-bezier(.36,.07,.19,.97);
+}
+@keyframes popIn{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.dl-success-title{font-family:'Google Sans',sans-serif;font-size:18px;font-weight:700;color:var(--green);text-align:center}
+.dl-success-sub{font-size:13px;color:var(--text2);text-align:center;line-height:1.5}
+.dl-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green-bg);border:1px solid var(--green);
+  border-radius:100px;padding:8px 18px;
+  font-size:14px;font-weight:700;color:var(--green);
+  margin-top:4px;
+}
+.dl-close-btn{margin-top:6px;width:100%;padding:11px;border-radius:100px;border:none;background:var(--green);color:#fff;font-size:14px;font-weight:700;font-family:'Google Sans',sans-serif;cursor:pointer;transition:opacity .15s}
+.dl-close-btn:hover{opacity:.9}
+
+/* ─── FOOTER ─── */
+.footer{border-top:1px solid var(--border);padding:24px 16px;text-align:center;font-size:12px;color:var(--text3)}
+.footer a{color:var(--text3);text-decoration:none;margin:0 6px}
+.footer a:hover{text-decoration:underline}
+
+/* animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.page>*{animation:fadeUp .35s ease both}
+.page>*:nth-child(1){animation-delay:.05s}.page>*:nth-child(2){animation-delay:.1s}
+.page>*:nth-child(3){animation-delay:.15s}.page>*:nth-child(4){animation-delay:.2s}
+.page>*:nth-child(5){animation-delay:.25s}
+
+@media(max-width:480px){
+  .app-icon{width:80px;height:80px;font-size:40px;border-radius:18px}
+  .app-name{font-size:20px}
+  .stats-row{flex-wrap:wrap}
+  .stat{min-width:50%;border-bottom:1px solid var(--border)}
+  .ss-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="play-mark" href="#">
+    <svg viewBox="0 0 24 24">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00bcd4"/><stop offset="100%" stop-color="#2196f3"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fdd835"/><stop offset="100%" stop-color="#f57f17"/></linearGradient>
+        <linearGradient id="g3" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#4caf50"/><stop offset="100%" stop-color="#00e676"/></linearGradient>
+        <linearGradient id="g4" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f44336"/><stop offset="100%" stop-color="#e91e63"/></linearGradient>
+      </defs>
+      <polygon points="4,2 4,22 20,12" fill="url(#g4)" opacity=".9"/>
+      <polygon points="4,2 14,12 4,22" fill="url(#g1)"/>
+      <polygon points="4,2 20,12 14,12" fill="url(#g2)"/>
+      <polygon points="14,12 20,12 4,22" fill="url(#g3)"/>
+    </svg>
+    Google Play
+  </a>
+  <div class="search-wrap">
+    <input type="text" placeholder="Apps und Spiele suchen">
+    <span class="s-icon">🔍</span>
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn">🔔</button>
+    <button class="icon-btn">⋮</button>
+    <div class="avatar">👤</div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tab" onclick="setTab(this)">Für mich</div>
+  <div class="nav-tab" onclick="setTab(this)">Top-Charts</div>
+  <div class="nav-tab" onclick="setTab(this)">Kinder</div>
+  <div class="nav-tab active" onclick="setTab(this)">Kategorien</div>
+  <div class="nav-tab" onclick="setTab(this)">Angebote</div>
+  <div class="nav-tab" onclick="setTab(this)">Bücher</div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+  <div class="two-col">
+
+    <!-- LEFT -->
+    <div>
+
+      <!-- APP HEADER -->
+      <div class="app-top">
+        <div class="app-icon">🐦</div>
+        <div class="app-meta">
+          <div class="dev-name">Joy1221</div>
+          <div class="app-name">JoyWorld<br>(Early Access)</div>
+          <div class="meta-row">
+            <div style="display:flex;align-items:center;gap:6px">
+              <div class="pegi-box">3</div>
+              <span class="pegi-lbl">PEGI 3 ℹ</span>
+            </div>
+            <span style="color:var(--border)">·</span>
+            <span style="font-size:13px;color:var(--blue);cursor:pointer">Simulation</span>
+          </div>
+          <div class="early-chip">🚀 Early Access</div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-row">
+        <button class="btn-install" id="mainBtn" onclick="startDownload()">Installieren</button>
+        <button class="btn-wish" id="wishBtn" onclick="toggleWish()">♡ Wunschliste</button>
+      </div>
+
+      <!-- EARLY ACCESS NOTICE -->
+      <div class="ea-banner">
+        <span class="ea-icon">ℹ️</span>
+        <div class="ea-text">Diese App ist in der Entwicklungsphase. Probiere sie vor allen anderen aus und gib uns Feedback. <span class="ea-link">Details anzeigen</span></div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat"><div class="stat-top">Early Access</div><div class="stat-bot">Status</div></div>
+        <div class="stat"><div class="stat-top">Kostenlos</div><div class="stat-bot">Preis</div></div>
+        <div class="stat"><div class="stat-top">PEGI 3</div><div class="stat-bot">Altersfreigabe</div></div>
+        <div class="stat"><div class="stat-top">6,7 MB</div><div class="stat-bot">Größe</div></div>
+      </div>
+
+      <!-- SCREENSHOTS GRID -->
+      <div class="sec-head">Screenshots</div>
+      <div class="ss-grid">
+
+        <!-- SS1: Hauptmenü -->
+        <div class="ss-card ss-green">
+          <div class="mhud"><span>🌟 Hauptmenü</span></div>
+          <div style="padding:7px;flex:1">
+            <div style="background:#00000055;border-radius:8px;padding:7px;border:1px solid #4caf5033">
+              <div style="font-size:7px;font-weight:900;color:#fff176;margin-bottom:2px">Quereinstieg speichern</div>
+              <div style="font-size:5.5px;color:#c8e6c9;margin-bottom:6px;line-height:1.5">Startmenü mit Hilfevideos, Level-Auswahl, Speichern, Export &amp; Import.</div>
+              <div style="background:#f9a82511;border-radius:6px;padding:5px 6px">
+                <div style="font-size:5.5px;font-weight:900;color:#fff176;margin-bottom:5px">✨ Spiel starten &amp; Funktionen</div>
+                <div class="m-btn" style="background:#f9a825;color:#1a0a00">▶ Spiel starten</div>
+                <div class="m-btn" style="background:#388e3c;color:#fff">🎬 Hilfevideos ⭐</div>
+                <div class="m-btn" style="background:#e65100;color:#fff">📋 Level-Menü</div>
+                <div class="m-btn" style="background:#1565c0;color:#fff">💾 Speichern</div>
+                <div class="m-btn" style="background:#6a1b9a;color:#fff">📤 Export</div>
+                <div class="m-btn" style="background:#00838f;color:#fff">📥 Import ⭐</div>
+              </div>
+            </div>
+          </div>
+          <button class="ss-install-btn" onclick="event.stopPropagation();startDownload()">⬇ APK herunterladen</button>
+        </div>
+
+        <!-- SS2: 3D Drucker -->
+        <div class="ss-card ss-brown">
+          <div class="mhud"><span>⏳ Lvl 20</span><span>🪙 3.18M</span><span>⭐ 387</span></div>
+          <div style="padding:8px">
+            <div style="font-size:9px;font-weight:800;color:#ffe0b2;margin-bottom:2px">🖨️ 3D Drucker</div>
+            <div style="font-size:6px;color:#ffd54f;margin-bottom:6px">🧵 Filament: 4 &nbsp; 🪙 3.185.974</div>
+            <div style="display:flex;gap:4px;margin-bottom:7px">
+              <div style="flex:1;background:#5d4037;border-radius:6px;padding:4px 2px;text-align:center;font-size:6px;color:#ffe0b2;font-weight:700">🧵+1<br>🪙4</div>
+              <div style="flex:1;background:#5d4037;border-radius:6px;padding:4px 2px;text-align:center;font-size:6px;color:#ffe0b2;font-weight:700">🧵+3<br>🪙10</div>
+              <div style="flex:1;background:#5d4037;border-radius:6px;padding:4px 2px;text-align:center;font-size:6px;color:#ffe0b2;font-weight:700">🧵+5<br>🪙16</div>
+            </div>
+            <div style="background:#1a0a00;border-radius:7px;height:46px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:7px;border:1px solid #5d403755">🖨️</div>
+            <div style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:7px">
+              <div style="background:#f9a825;border-radius:10px;padding:2px 7px;font-size:5.5px;font-weight:800;color:#1a0a00">Alle</div>
+              <div style="background:#5d4037;border-radius:10px;padding:2px 7px;font-size:5.5px;color:#ffe0b2">Formen</div>
+              <div style="background:#5d4037;border-radius:10px;padding:2px 7px;font-size:5.5px;color:#ffe0b2">Deko</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+              <div style="background:#5d4037;border-radius:7px;padding:6px;text-align:center;font-size:18px">🟫</div>
+              <div style="background:#5d4037;border-radius:7px;padding:6px;text-align:center;font-size:18px">⭐</div>
+            </div>
+          </div>
+          <button class="ss-install-btn" onclick="event.stopPropagation();startDownload()">⬇ APK herunterladen</button>
+        </div>
+
+        <!-- SS3: Farm -->
+        <div class="ss-card ss-farm" style="position:relative">
+          <div class="mhud"><span>⏳ Lvl 20</span><span>🪙 3.18M</span><span>⭐ 387</span></div>
+          <div style="position:absolute;top:26px;left:0;right:0;bottom:34px;overflow:hidden">
+            <div style="position:absolute;top:8px;left:10px;width:50px;height:20px;background:#fff;border-radius:20px;opacity:.78"></div>
+            <div style="position:absolute;top:15px;left:34px;width:34px;height:14px;background:#fff;border-radius:20px;opacity:.55"></div>
+            <div style="position:absolute;top:6px;right:12px;width:44px;height:17px;background:#fff;border-radius:20px;opacity:.7"></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(180deg,#66bb6a,#388e3c)"></div>
+            <div style="position:absolute;bottom:42px;left:10px;font-size:20px">🐛</div>
+            <div style="position:absolute;bottom:40px;left:46px;font-size:26px">🦕</div>
+            <div style="position:absolute;bottom:42px;left:95px;font-size:17px">🎃</div>
+            <div style="position:absolute;bottom:44px;left:68px;font-size:14px">🌸</div>
+            <div style="position:absolute;bottom:42px;right:26px;font-size:13px">🌲</div>
+            <div style="position:absolute;bottom:46px;right:6px;font-size:30px">🚀</div>
+            <div style="position:absolute;bottom:43px;left:84px;font-size:11px">⭐</div>
+            <div style="position:absolute;bottom:70px;right:3px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffcc80,#ff9800 60%,#e65100);display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff8">🍊</div>
+            <div style="position:absolute;bottom:36px;left:4px;right:38px;background:#1a0a00cc;border-radius:8px;padding:2px 6px;font-size:6px;font-weight:700;color:#fff;border:1px solid #ff9800">🚀 Reise zum Vulkan <span style="color:#ffd700">134.960</span></div>
+          </div>
+          <div class="mtoolbar"><div class="mtool">🎁</div><div class="mtool">🛋️</div><div class="mtool">☕</div><div class="mtool">👕</div></div>
+          <button class="ss-install-btn" onclick="event.stopPropagation();startDownload()" style="bottom:44px">⬇ APK herunterladen</button>
+        </div>
+
+        <!-- SS4: Vulkan-Insel -->
+        <div class="ss-card ss-volcano" style="position:relative">
+          <div class="mhud"><span>⏳ Lvl 20</span><span>🪙 3.18M</span><span>⭐ 387</span></div>
+          <div style="background:#00000066;padding:5px 8px;border-bottom:1px solid #ffffff15">
+            <div style="font-size:7.5px;font-weight:800;color:#ff8a65">🌋 Vulkan-Insel</div>
+            <div style="font-size:5.5px;color:#ffccbc;margin-top:1px">Leere Felder am Start – bereit für deinen Aufbau.</div>
+          </div>
+          <div style="position:absolute;top:62px;left:0;right:0;bottom:34px;overflow:hidden">
+            <div style="position:absolute;top:6px;left:6px;width:44px;height:17px;background:#fff;border-radius:20px;opacity:.45"></div>
+            <div style="position:absolute;top:12px;left:30px;width:30px;height:13px;background:#fff;border-radius:20px;opacity:.32"></div>
+            <div style="position:absolute;top:5px;right:8px;width:40px;height:15px;background:#fff;border-radius:20px;opacity:.4"></div>
+            <div style="position:absolute;bottom:46px;left:50%;transform:translateX(-50%);font-size:28px">🌾</div>
+            <div style="position:absolute;bottom:48px;left:26px;font-size:13px">🧑‍🍳</div>
+            <div style="position:absolute;bottom:42px;left:56px;font-size:22px">🦕</div>
+            <div style="position:absolute;bottom:46px;right:6px;font-size:32px">🚀</div>
+            <div style="position:absolute;bottom:5px;left:8px;display:flex;gap:6px;align-items:center">
+              <div style="background:#f9a825;border-radius:7px;padding:4px;font-size:13px;position:relative">📦<span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">1</span></div>
+              <div style="background:#f9a825;border-radius:7px;padding:4px;font-size:13px;position:relative">💎<span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">2</span></div>
+              <div style="font-size:17px">🐉</div>
+            </div>
+            <div style="position:absolute;bottom:72px;right:3px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffcc80,#ff9800 60%,#e65100);display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff8">🍊</div>
+          </div>
+          <div class="mtoolbar"><div class="mtool">🎁</div><div class="mtool">🛋️</div><div class="mtool">☕</div><div class="mtool">👕</div></div>
+          <button class="ss-install-btn" onclick="event.stopPropagation();startDownload()" style="bottom:44px">⬇ APK herunterladen</button>
+        </div>
+
+        <!-- SS5: Inventar -->
+        <div class="ss-card ss-inv" style="position:relative">
+          <div class="mhud"><span>⏳ Lvl 20</span><span>🪙 3.18M</span><span>⭐ 387</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px">
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🍬</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Zucker-stange</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">10</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🌸</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Wolken-blume</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">10</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🎳</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Kegel</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">6</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🍦</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Eisbaum</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">8</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🌻</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Blumen</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">2</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🌲</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Baum</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">2</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">⛲</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Brunnen</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">2</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🏪</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Markt</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">1</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🟫</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">1×1 Feld</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">3</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🐲</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Drache</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">2</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🏮</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Licht-Deko</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">2</span></div>
+            <div style="background:#5d4037;border-radius:7px;padding:4px 2px;text-align:center;position:relative"><div style="font-size:16px">🎁</div><div style="font-size:4.5px;color:#ffe0b2;font-weight:700;margin-top:1px">Geschenk</div><span style="position:absolute;top:-4px;right:-4px;background:#f57c00;color:#fff;font-size:6px;width:12px;height:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">1</span></div>
+          </div>
+          <div style="text-align:center;font-size:6.5px;color:#ff9800;font-weight:800;padding:3px">Tippe einen Samen um ihn auszuwählen</div>
+          <button class="ss-install-btn" onclick="event.stopPropagation();startDownload()">⬇ APK herunterladen</button>
+        </div>
+
+      </div><!-- /ss-grid -->
+
+      <!-- DESCRIPTION -->
+      <div class="sec-head">Über diese App</div>
+      <div class="desc-box">
+        <p>JoyWorld ist ein buntes Aufbau- und Farmspiel für Kinder und die ganze Familie. Baue deine eigene Welt auf, pflege Pflanzen und Kreaturen und erkunde aufregende neue Inseln!</p>
+        <ul>
+          <li>🌾 Eigene Farm aufbauen und gestalten</li>
+          <li>🚀 Mit der Rakete zu neuen Inseln reisen (z. B. Vulkan-Insel)</li>
+          <li>🖨️ Objekte im 3D-Drucker herstellen</li>
+          <li>💾 Spielstand speichern, exportieren &amp; importieren</li>
+          <li>🎬 Hilfevideos direkt im Hauptmenü</li>
+          <li>🐉 Seltene Dekorationen und Kreaturen sammeln</li>
+          <li>⭐ Sterne sammeln und Level aufsteigen</li>
+        </ul>
+        <button class="read-more-btn">Mehr anzeigen ▼</button>
+      </div>
+
+      <!-- INFO -->
+      <div class="sec-head">App-Informationen</div>
+      <div class="info-card">
+        <div class="info-row"><span class="ik">Entwickler</span><span class="iv">Joy1221</span></div>
+        <div class="info-row"><span class="ik">Version</span><span class="iv">Early Access</span></div>
+        <div class="info-row"><span class="ik">Aktualisiert</span><span class="iv">Juni 2026</span></div>
+        <div class="info-row"><span class="ik">Preis</span><span class="iv">Kostenlos</span></div>
+        <div class="info-row"><span class="ik">Altersfreigabe</span><span class="iv">PEGI 3</span></div>
+        <div class="info-row"><span class="ik">Kategorie</span><span class="iv">Simulation &amp; Aufbau</span></div>
+        <div class="info-row"><span class="ik">Paketname</span><span class="iv">com.joyschuler4.joyworld</span></div>
+      </div>
+
+    </div><!-- /left -->
+
+    <!-- RIGHT SIDEBAR -->
+    <div>
+      <div class="sidebar-card">
+        <div class="si-icon">🐦</div>
+        <div class="si-name">JoyWorld (Early Access)</div>
+        <div class="si-dev">Joy1221</div>
+        <button class="si-btn" id="sideBtn" onclick="startDownload()">⬇ APK herunterladen</button>
+        <div class="si-meta">
+          <b>Kostenlos · 6,7 MB</b><br>
+          PEGI 3 · Early Access<br>
+          Simulation &amp; Aufbau<br><br>
+          <span style="display:inline-flex;align-items:center;gap:5px;background:#1565c022;border:1px solid #1565c055;border-radius:20px;padding:3px 10px;font-size:11px;color:var(--blue2)">🚀 Early Access</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <a href="#">Datenschutz</a> <a href="#">Nutzungsbedingungen</a> <a href="#">Über Google Play</a> <a href="#">Entwickler</a>
+  <br><br>&copy; 2026 Google LLC · JoyWorld Early Access von Joy1221
+</div>
+
+<!-- DOWNLOAD OVERLAY -->
+<div class="dl-overlay" id="dlOverlay">
+  <div class="dl-sheet">
+
+    <!-- downloading state -->
+    <div id="dlDownloading">
+      <div class="dl-header">
+        <div class="dl-icon">🐦</div>
+        <div>
+          <div class="dl-title">JoyWorld (Early Access)</div>
+          <div class="dl-dev">Joy1221</div>
+          <div class="dl-size" id="dlSizeText">Wird heruntergeladen… 0 KB / 6,7 MB</div>
+        </div>
+      </div>
+      <div class="dl-progress-wrap"><div class="dl-progress-bar" id="dlBar"></div></div>
+      <div class="dl-status" id="dlStatus">Verbindung wird hergestellt…</div>
+    </div>
+
+    <!-- success state -->
+    <div class="dl-success" id="dlSuccess">
+      <div class="dl-check">✓</div>
+      <div class="dl-success-title">Download abgeschlossen!</div>
+      <div class="dl-success-sub">JoyWorld.apk (6,7 MB) wurde gespeichert.<br>Öffne die Datei um die App zu installieren.</div>
+      <div class="dl-badge">
+        <span style="font-size:20px">🐦</span>
+        <span>JoyWorld — Installiert</span>
+      </div>
+      <button class="dl-close-btn" onclick="closeOverlay()">✓ Fertig</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── Tab switch ───
+function setTab(el){
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─── Wishlist ───
+var wished=false;
+function toggleWish(){
+  wished=!wished;
+  var b=document.getElementById('wishBtn');
+  b.textContent=wished?'♥ Gespeichert':'♡ Wunschliste';
+  b.style.color=wished?'#f28b82':'';
+}
+
+// ─── Global installed state ───
+var installed=false;
+
+function setInstalledUI(){
+  installed=true;
+  // main button
+  var mb=document.getElementById('mainBtn');
+  mb.textContent='✓ Installiert';
+  mb.classList.add('installed');
+  // sidebar button
+  var sb=document.getElementById('sideBtn');
+  sb.textContent='✓ Installiert';
+  sb.classList.add('installed');
+  // all card buttons
+  document.querySelectorAll('.ss-install-btn').forEach(function(b){
+    b.textContent='✓ Installiert';
+    b.classList.add('installed');
+  });
+}
+
+// ─── Download / overlay ───
+function startDownload(){
+  if(installed){return;}
+  // trigger real APK download
+  var a=document.createElement('a');
+  a.href='JoyWorld.apk';
+  a.download='JoyWorld.apk';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  // show overlay
+  document.getElementById('dlOverlay').classList.add('open');
+  document.getElementById('dlDownloading').style.display='block';
+  document.getElementById('dlSuccess').classList.remove('show');
+
+  // animate progress
+  var bar=document.getElementById('dlBar');
+  var status=document.getElementById('dlStatus');
+  var sizeText=document.getElementById('dlSizeText');
+  var total=6.7,pct=0;
+  bar.style.width='0%';
+  bar.classList.remove('done');
+
+  var messages=['Verbindung wird hergestellt…','Paket wird geprüft…','JoyWorld.apk wird heruntergeladen…','Signatur wird verifiziert…','Fast fertig…'];
+  var mi=0;
+  status.textContent=messages[0];
+
+  var iv=setInterval(function(){
+    pct+=Math.random()*6+2;
+    if(pct>100)pct=100;
+    bar.style.width=pct+'%';
+    var downloaded=(pct/100*total).toFixed(1);
+    sizeText.textContent='Wird heruntergeladen… '+downloaded+' MB / '+total+' MB';
+    var mIdx=Math.floor(pct/100*(messages.length-1));
+    if(mIdx!==mi){mi=mIdx;status.textContent=messages[mi];}
+    if(pct>=100){
+      clearInterval(iv);
+      bar.classList.add('done');
+      status.textContent='Download abgeschlossen!';
+      setTimeout(function(){
+        document.getElementById('dlDownloading').style.display='none';
+        document.getElementById('dlSuccess').classList.add('show');
+        setInstalledUI();
+      },600);
+    }
+  },120);
+}
+
+function closeOverlay(){
+  document.getElementById('dlOverlay').classList.remove('open');
+}
+
+// close on backdrop click
+document.getElementById('dlOverlay').addEventListener('click',function(e){
+  if(e.target===this && installed) closeOverlay();
+});
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&installed)closeOverlay()});
+</script>
+</body>
+</html>
