@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JoyWorld – Google Play</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #1c1b1f;
+  --surface: #2b2930;
+  --surface2: #36343b;
+  --surface3: #49454f;
+  --text: #e6e1e5;
+  --text2: #cac4d0;
+  --text3: #938f99;
+  --accent: #a8c7fa;
+  --accent2: #d0bcff;
+  --green: #4caf50;
+  --gold: #ffd700;
+  --amber: #ff9800;
+  --red: #e53935;
+  --border: #ffffff14;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* TOP BAR */
+.topbar {
+  background: #1c1b1f;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.play-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+.play-logo svg { width: 22px; height: 22px; }
+.topbar-search {
+  flex: 1;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 8px 16px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  outline: none;
+}
+.topbar-search::placeholder { color: var(--text3); }
+.avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a90d9, #7c3aed);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text3);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:hover { color: var(--text2); }
+
+/* MAIN CONTENT */
+.main { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* APP HEADER */
+.app-header { display: flex; gap: 20px; align-items: flex-start; margin-bottom: 24px; }
+
+.app-icon-wrap {
+  flex-shrink: 0;
+  width: 120px; height: 120px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #1a237e 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+  border: 2px solid #ffffff22;
+  overflow: hidden;
+  box-shadow: 0 8px 32px #00000066;
+}
+
+.app-meta { flex: 1; }
+.dev-name { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 6px; cursor: pointer; }
+.dev-name:hover { text-decoration: underline; }
+.app-title { font-family: 'Baloo 2', cursive; font-size: 26px; font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 10px; }
+.early-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #1565c033;
+  border: 1px solid #1565c066;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px; font-weight: 700; color: var(--accent);
+  margin-bottom: 12px;
+}
+.rating-row { display: flex; align-items: center; gap: 16px; }
+.stars { color: var(--gold); font-size: 14px; }
+.rating-num { font-size: 14px; font-weight: 700; color: var(--gold); }
+.pegi-wrap { display: flex; align-items: center; gap: 6px; }
+.pegi-badge {
+  background: #388e3c;
+  color: #fff;
+  font-size: 13px; font-weight: 900;
+  width: 28px; height: 28px;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+}
+.pegi-txt { font-size: 12px; color: var(--text3); }
+
+/* INSTALL BUTTON */
+.btn-row { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+.btn-install {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 32px;
+  background: var(--accent);
+  border: none;
+  border-radius: 100px;
+  font-size: 16px; font-weight: 800;
+  color: #1c1b1f;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.btn-install:hover { opacity: 0.9; transform: scale(1.02); }
+.btn-wishlist {
+  padding: 14px 20px;
+  background: transparent;
+  border: 1.5px solid var(--surface3);
+  border-radius: 100px;
+  font-size: 14px; font-weight: 700;
+  color: var(--accent2);
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  display: flex; align-items: center; gap: 8px;
+  transition: background 0.15s;
+}
+.btn-wishlist:hover { background: var(--surface2); }
+
+/* EARLY ACCESS NOTICE */
+.notice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 28px;
+}
+.notice-icon { font-size: 22px; flex-shrink: 0; }
+.notice-text { font-size: 14px; color: var(--text2); line-height: 1.6; }
+.notice-link { color: var(--accent); cursor: pointer; font-weight: 700; }
+.notice-link:hover { text-decoration: underline; }
+
+/* STATS ROW */
+.stats-row {
+  display: flex;
+  gap: 1px;
+  background: var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.stat-card {
+  flex: 1;
+  background: var(--surface);
+  padding: 16px 12px;
+  text-align: center;
+}
+.stat-val { font-size: 20px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
+.stat-lbl { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* SCREENSHOTS */
+.section-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 18px; font-weight: 800;
+  color: var(--text);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.screenshots-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 32px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface3) transparent;
+}
+.screenshots-strip::-webkit-scrollbar { height: 4px; }
+.screenshots-strip::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 2px; }
+
+.screenshot {
+  flex-shrink: 0;
+  width: 180px; height: 320px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.screenshot:hover { transform: scale(1.03); }
+
+/* SS1 - Main Menu */
+.ss1 { background: linear-gradient(180deg, #1b5e20 0%, #2e7d32 100%); font-family: 'Nunito', sans-serif; }
+.ss1 .hud { background: #388e3c99; padding: 8px 10px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #4caf5055; }
+.ss1 .hud span { font-size: 8px; font-weight: 800; color: #fff176; background: #1b5e2088; border-radius: 10px; padding: 2px 7px; }
+.ss1 .panel { background: #00000066; border-radius: 12px; margin: 8px; padding: 8px; border: 1px solid #4caf5044; }
+.ss1 .ptitle { font-size: 9px; font-weight: 900; color: #fff176; margin-bottom: 3px; }
+.ss1 .psub { font-size: 6px; color: #c8e6c9; margin-bottom: 8px; line-height: 1.5; }
+.ss1 .pbtn { border-radius: 8px; padding: 6px 8px; font-size: 7px; font-weight: 800; margin-bottom: 4px; }
+
+/* SS2 - 3D Drucker */
+.ss2 { background: #3e2723; font-family: 'Nunito', sans-serif; }
+.ss2 .s2hud { background: #4e342e; padding: 6px 8px; display: flex; justify-content: space-between; font-size: 7px; color: #ffcc80; font-weight: 700; border-bottom: 1px solid #6d4c4155; }
+.ss2 .s2body { padding: 8px; }
+.ss2 .s2coins { font-size: 7px; color: #ffd54f; margin-bottom: 8px; }
+.ss2 .s2btns { display: flex; gap: 4px; margin-bottom: 8px; }
+.ss2 .s2btn { flex: 1; background: #5d4037; border-radius: 6px; padding: 5px 3px; text-align: center; font-size: 6px; color: #ffe0b2; font-weight: 700; }
+.ss2 .s2screen { background: #1a0a00; border-radius: 8px; height: 55px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 8px; border: 1px solid #5d403755; }
+.ss2 .s2tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.ss2 .s2tab { background: #f9a825; border-radius: 12px; padding: 3px 8px; font-size: 6px; font-weight: 800; color: #1a0a00; }
+.ss2 .s2tab.inactive { background: #5d4037; color: #ffe0b2; }
+.ss2 .s2grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 8px; }
+.ss2 .s2item { background: #5d4037; border-radius: 8px; padding: 6px; text-align: center; font-size: 18px; }
+
+/* SS3 - Farm */
+.ss3 { background: linear-gradient(180deg, #87ceeb 0%, #b0e2ff 45%, #c8f0c0 65%, #4caf50 100%); }
+.ss3 .s3hud { background: #3e2000ee; padding: 5px 7px; display: flex; gap: 5px; border-bottom: 1px solid #ff980055; }
+.ss3 .s3hud span { font-size: 6px; font-weight: 800; color: #ffd700; background: #1a0a00; border-radius: 10px; padding: 2px 5px; }
+.ss3 .world { position: absolute; top: 28px; left: 0; right: 0; bottom: 44px; overflow: hidden; }
+.ss3 .s3bar { position: absolute; bottom: 0; left: 0; right: 0; background: #3e2000ee; padding: 6px; display: flex; gap: 5px; justify-content: center; border-top: 1px solid #ff980055; }
+.ss3 .s3tool { font-size: 18px; background: #5d4037; border-radius: 8px; padding: 4px; }
+
+/* SS4 - Vulkan */
+.ss4 { background: linear-gradient(180deg, #6a1b9a 0%, #880e4f 35%, #8d1a1a 60%, #4e342e 100%); }
+.ss4 .s4top { background: #00000066; padding: 7px 9px; border-bottom: 1px solid #ffffff15; }
+.ss4 .s4lbl { font-size: 8px; font-weight: 900; color: #ff8a65; }
+.ss4 .s4sub { font-size: 6px; color: #ffccbc; margin-top: 1px; }
+.ss4 .world { position: absolute; top: 36px; left: 0; right: 0; bottom: 44px; overflow: hidden; }
+.ss4 .s4bar { position: absolute; bottom: 0; left: 0; right: 0; background: #3e2000ee; padding: 6px; display: flex; gap: 5px; justify-content: center; border-top: 1px solid #ff980055; }
+.ss4 .s4tool { font-size: 18px; background: #5d4037; border-radius: 8px; padding: 4px; }
+
+/* SS5 - Inventory */
+.ss5 { background: #3e2000; font-family: 'Nunito', sans-serif; }
+.ss5 .s5hud { background: #2a1500; padding: 5px 7px; display: flex; gap: 5px; border-bottom: 1px solid #ff980055; }
+.ss5 .s5hud span { font-size: 6px; font-weight: 800; color: #ffd700; background: #1a0a00; border-radius: 10px; padding: 2px 5px; }
+.ss5 .s5grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px; }
+.ss5 .s5item { background: #5d4037; border-radius: 8px; padding: 5px 3px; text-align: center; position: relative; cursor: pointer; transition: transform 0.1s; }
+.ss5 .s5item:hover { transform: scale(1.08); }
+.ss5 .s5em { font-size: 18px; }
+.ss5 .s5nm { font-size: 5px; color: #ffe0b2; font-weight: 700; margin-top: 1px; }
+.ss5 .s5cnt { position: absolute; top: -4px; right: -4px; background: #f57c00; color: #fff; font-size: 6px; font-weight: 900; width: 14px; height: 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #fff8; }
+
+/* DESCRIPTION */
+.desc-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 28px;
+  line-height: 1.7;
+  font-size: 14px;
+  color: var(--text2);
+}
+.desc-box h3 { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+.desc-box p { margin-bottom: 10px; }
+.desc-box ul { padding-left: 18px; }
+.desc-box li { margin-bottom: 6px; }
+.read-more { color: var(--accent); cursor: pointer; font-weight: 700; font-size: 14px; }
+
+/* INFO TABLE */
+.info-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.info-row:last-child { border-bottom: none; }
+.info-key { color: var(--text3); font-weight: 600; }
+.info-val { color: var(--text); font-weight: 700; text-align: right; }
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 32px 16px;
+  font-size: 12px;
+  color: var(--text3);
+  border-top: 1px solid var(--border);
+}
+.footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+
+/* MODAL OVERLAY */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000cc;
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal-img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 20px;
+  object-fit: contain;
+  cursor: pointer;
+}
+.modal-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: #ffffff22;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.main > * { animation: fadeIn 0.4s ease both; }
+.main > *:nth-child(1){animation-delay:0.05s}
+.main > *:nth-child(2){animation-delay:0.1s}
+.main > *:nth-child(3){animation-delay:0.15s}
+.main > *:nth-child(4){animation-delay:0.2s}
+.main > *:nth-child(5){animation-delay:0.25s}
+.main > *:nth-child(6){animation-delay:0.3s}
+
+@media(max-width:600px){
+  .app-icon-wrap{width:80px;height:80px;font-size:42px;border-radius:16px;}
+  .app-title{font-size:20px;}
+  .stats-row{flex-direction:column;gap:0;}
+  .stat-card{border-bottom:1px solid var(--border);}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a class="play-logo" href="#">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M3 3l18 9-18 9V3z" fill="#4FC3F7"/>
+      <path d="M3 3l9 9-9 9V3z" fill="#29B6F6"/>
+      <path d="M12 12l9-9-9 9z" fill="#FF7043"/>
+      <path d="M12 12l9 9-9-9z" fill="#FFD740"/>
+    </svg>
+    Google Play
+  </a>
+  <input class="topbar-search" type="text" placeholder="Apps & Spiele suchen">
+  <div class="avatar">👤</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab">Für mich</div>
+  <div class="tab">Top-Charts</div>
+  <div class="tab">Kinder</div>
+  <div class="tab active">Kategorien</div>
+  <div class="tab">Angebote</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- APP HEADER -->
+  <div class="app-header">
+    <div class="app-icon-wrap">🐦</div>
+    <div class="app-meta">
+      <div class="dev-name">Joy1221</div>
+      <div class="app-title">JoyWorld<br>(Early Access)</div>
+      <div class="early-badge">🚀 Early Access</div>
+      <div class="rating-row">
+        <div class="pegi-wrap">
+          <div class="pegi-badge">3</div>
+          <span class="pegi-txt">PEGI 3 ℹ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTALL -->
+  <div class="btn-row">
+    <button class="btn-install" onclick="this.textContent='✓ Installiert'; this.style.background='#4caf50';">Installieren</button>
+    <button class="btn-wishlist">♡ Wunschliste</button>
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice">
+    <span class="notice-icon">ℹ️</span>
+    <span class="notice-text">
+      Diese App ist in der Entwicklungsphase. Probiere sie vor allen anderen aus und gib uns Feedback.
+      <span class="notice-link">Details anzeigen</span>
+    </span>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val">Früh&shy;zugang</div>
+      <div class="stat-lbl">Status</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">Free</div>
+      <div class="stat-lbl">Preis</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">PEGI 3</div>
+      <div class="stat-lbl">Altersfreigabe</div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOTS -->
+  <div class="section-title">🖼️ Screenshots</div>
+  <div class="screenshots-strip">
+
+    <!-- Screenshot 1: Hauptmenü -->
+    <div class="screenshot ss1">
+      <div class="hud">
+        <span>🌟 Hauptmenü</span>
+      </div>
+      <div style="padding:8px;">
+        <div class="panel">
+          <div class="ptitle">✨ Quereinstieg speichern</div>
+          <div class="psub">Schönes Startmenü mit Hilfevideos, Level-Auswahl, Speichern, Export &amp; Import.</div>
+          <div class="pbtn" style="background:#f9a825;color:#1a0a00;">▶ Spiel starten</div>
+          <div class="pbtn" style="background:#388e3c;color:#fff;">🎬 Hilfevideos ⭐</div>
+          <div class="pbtn" style="background:#e65100;color:#fff;">📋 Level-Menü</div>
+          <div class="pbtn" style="background:#1565c0;color:#fff;">💾 Speichern</div>
+          <div class="pbtn" style="background:#6a1b9a;color:#fff;">📤 Export</div>
+          <div class="pbtn" style="background:#0288d1;color:#fff;">📥 Import ⭐</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshot 2: 3D Drucker -->
+    <div class="screenshot ss2">
+      <div class="s2hud">
+        <span>⏳ Lvl 20</span>
+        <span>🪙 3,185,974</span>
+        <span>⭐ 387</span>
+      </div>
+      <div class="s2body">
+        <div style="font-size:9px;font-weight:800;color:#ffe0b2;margin-bottom:4px;">🖨️ 3D Drucker</div>
+        <div class="s2coins">🧵 Filament: 4 &nbsp;&nbsp; 🪙 3,185,974</div>
+        <div class="s2btns">
+          <div class="s2btn">🧵 +1<br>🪙 4</div>
+          <div class="s2btn">🧵 +3<br>🪙 10</div>
+          <div class="s2btn">🧵 +5<br>🪙 16</div>
+        </div>
+        <div style="font-size:7px;color:#bcaaa4;margin-bottom:4px;">Druck-Position</div>
+        <div class="s2screen">🖨️</div>
+        <div style="font-size:7px;color:#bcaaa4;margin-bottom:6px;">Wähle ein Objekt aus:</div>
+        <div class="s2tabs">
+          <div class="s2tab">Alle</div>
+          <div class="s2tab inactive">Formen</div>
+          <div class="s2tab inactive">Statuen</div>
+          <div class="s2tab inactive">Deko</div>
+        </div>
+        <div class="s2grid">
+          <div class="s2item">🟫</div>
+          <div class="s2item">⭐</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshot 3: Farm -->
+    <div class="screenshot ss3" style="position:relative;">
+      <div class="s3hud">
+        <span>⏳ Lvl 20</span><span>🪙 3.18M</span><span>⭐ 387</span>
+      </div>
+      <div class="world">
+        <!-- sky clouds -->
+        <div style="position:absolute;top:10px;left:10px;width:55px;height:22px;background:#fff;border-radius:20px;opacity:0.75;"></div>
+        <div style="position:absolute;top:18px;left:30px;width:40px;height:16px;background:#fff;border-radius:20px;opacity:0.6;"></div>
+        <div style="position:absolute;top:8px;right:15px;width:48px;height:18px;background:#fff;border-radius:20px;opacity:0.7;"></div>
+        <!-- grass -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(180deg,#4caf50,#388e3c);"></div>
+        <!-- farm grid -->
+        <div style="position:absolute;bottom:50px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,18px);grid-template-rows:repeat(4,11px);gap:1px;transform:translateX(-50%) rotateX(50deg) rotateZ(-45deg);transform-origin:bottom;">
+          <!-- simplified grid -->
+        </div>
+        <!-- creatures -->
+        <div style="position:absolute;bottom:50px;left:16px;font-size:22px;">🐛</div>
+        <div style="position:absolute;bottom:48px;left:55px;font-size:28px;">🦕</div>
+        <div style="position:absolute;bottom:50px;left:105px;font-size:20px;">🎃</div>
+        <!-- plants -->
+        <div style="position:absolute;bottom:52px;left:78px;font-size:16px;">🌸</div>
+        <div style="position:absolute;bottom:50px;left:128px;font-size:14px;">🌻</div>
+        <div style="position:absolute;bottom:52px;right:30px;font-size:14px;">🌲</div>
+        <!-- rocket -->
+        <div style="position:absolute;bottom:55px;right:10px;font-size:34px;">🚀</div>
+        <!-- stars -->
+        <div style="position:absolute;bottom:52px;left:95px;font-size:12px;">⭐</div>
+        <!-- orb -->
+        <div style="position:absolute;bottom:80px;right:6px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffcc80,#ff9800 60%,#e65100);display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #fff8;">🍊</div>
+        <!-- banner -->
+        <div style="position:absolute;bottom:44px;left:6px;right:46px;background:#1a0a00dd;border-radius:10px;padding:3px 7px;font-size:7px;font-weight:800;color:#fff;border:1px solid #ff9800;">🚀 Reise zum Vulkan &nbsp;<span style="color:#ffd700;">134.960 Pkt</span></div>
+      </div>
+      <div class="s3bar">
+        <div class="s3tool">🎁</div>
+        <div class="s3tool">🛋️</div>
+        <div class="s3tool">☕</div>
+        <div class="s3tool">👕</div>
+      </div>
+    </div>
+
+    <!-- Screenshot 4: Vulkan-Insel -->
+    <div class="screenshot ss4" style="position:relative;">
+      <div class="s4top">
+        <div class="s4lbl">🌋 Vulkan-Insel</div>
+        <div class="s4sub">Leere Felder am Start – bereit für deinen Aufbau.</div>
+      </div>
+      <div class="world">
+        <!-- clouds -->
+        <div style="position:absolute;top:10px;left:8px;width:50px;height:20px;background:#fff;border-radius:20px;opacity:0.55;"></div>
+        <div style="position:absolute;top:18px;left:35px;width:35px;height:15px;background:#fff;border-radius:20px;opacity:0.4;"></div>
+        <div style="position:absolute;top:8px;right:8px;width:45px;height:18px;background:#fff;border-radius:20px;opacity:0.5;"></div>
+        <!-- farm creatures on volcanic grid -->
+        <div style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-size:34px;">🌾</div>
+        <div style="position:absolute;bottom:58px;left:30px;font-size:16px;">🧑‍🍳</div>
+        <div style="position:absolute;bottom:62px;right:24px;font-size:38px;">🚀</div>
+        <div style="position:absolute;bottom:58px;left:60px;font-size:26px;">🦕</div>
+        <!-- items -->
+        <div style="position:absolute;bottom:8px;left:10px;display:flex;gap:8px;align-items:center;">
+          <div style="background:#f9a825;border-radius:8px;padding:5px;font-size:16px;position:relative;">📦<span style="position:absolute;top:-5px;right:-5px;background:#f57c00;color:#fff;font-size:7px;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;">1</span></div>
+          <div style="background:#f9a825;border-radius:8px;padding:5px;font-size:16px;position:relative;">💎<span style="position:absolute;top:-5px;right:-5px;background:#f57c00;color:#fff;font-size:7px;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;">2</span></div>
+          <div style="font-size:20px;">🐉</div>
+        </div>
+        <!-- orb -->
+        <div style="position:absolute;bottom:100px;right:6px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffcc80,#ff9800 60%,#e65100);display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #fff8;">🍊</div>
+      </div>
+      <div class="s4bar">
+        <div class="s4tool">🎁</div>
+        <div class="s4tool">🛋️</div>
+        <div class="s4tool">☕</div>
+        <div class="s4tool">👕</div>
+      </div>
+    </div>
+
+    <!-- Screenshot 5: Inventar -->
+    <div class="screenshot ss5">
+      <div class="s5hud">
+        <span>⏳ Lvl 20</span><span>🪙 3.18M</span><span>⭐ 387</span>
+      </div>
+      <div class="s5grid">
+        <div class="s5item"><div class="s5em">🍬</div><div class="s5nm">Zuckerstange</div><span class="s5cnt">10</span></div>
+        <div class="s5item"><div class="s5em">🌸</div><div class="s5nm">Wolkenblume</div><span class="s5cnt">10</span></div>
+        <div class="s5item"><div class="s5em">🎳</div><div class="s5nm">Kegel</div><span class="s5cnt">6</span></div>
+        <div class="s5item"><div class="s5em">🍦</div><div class="s5nm">Eisbaum</div><span class="s5cnt">8</span></div>
+        <div class="s5item"><div class="s5em">🌻</div><div class="s5nm">Blumen</div><span class="s5cnt">2</span></div>
+        <div class="s5item"><div class="s5em">🌲</div><div class="s5nm">Baum</div><span class="s5cnt">2</span></div>
+        <div class="s5item"><div class="s5em">⛲</div><div class="s5nm">Brunnen</div><span class="s5cnt">2</span></div>
+        <div class="s5item"><div class="s5em">🏪</div><div class="s5nm">Markt</div><span class="s5cnt">1</span></div>
+        <div class="s5item"><div class="s5em">🟫</div><div class="s5nm">1×1 Feld</div><span class="s5cnt">3</span></div>
+        <div class="s5item"><div class="s5em">🐲</div><div class="s5nm">Drachen-Statue</div><span class="s5cnt">2</span></div>
+        <div class="s5item"><div class="s5em">🏮</div><div class="s5nm">Licht-Deko</div><span class="s5cnt">2</span></div>
+        <div class="s5item"><div class="s5em">🎁</div><div class="s5nm">Geschenkbox</div><span class="s5cnt">1</span></div>
+      </div>
+      <div style="text-align:center;padding:6px;font-size:8px;color:#ff9800;font-weight:800;">Tippe einen Samen um ihn auszuwählen</div>
+    </div>
+
+  </div>
+
+  <!-- DESCRIPTION -->
+  <div class="section-title">📝 Beschreibung</div>
+  <div class="desc-box">
+    <h3>Über JoyWorld</h3>
+    <p>JoyWorld ist ein buntes Aufbau- und Farmspiel für Kinder und Familien. Baue deine eigene Welt auf, pflege Pflanzen und Tiere, und erkunde aufregende Inseln wie die Vulkan-Insel!</p>
+    <p><strong style="color:var(--text);">Features:</strong></p>
+    <ul>
+      <li>🌾 Eigene Farm aufbauen und gestalten</li>
+      <li>🚀 Mit der Rakete zu neuen Inseln reisen</li>
+      <li>🖨️ Objekte im 3D-Drucker herstellen</li>
+      <li>💾 Spielstand speichern, exportieren & importieren</li>
+      <li>🎬 Hilfevideos direkt im Spiel</li>
+      <li>🐉 Sammle seltene Dekorationen und Kreaturen</li>
+      <li>⭐ Sterne sammeln und Level aufsteigen</li>
+    </ul>
+    <br>
+    <span class="read-more">Mehr anzeigen ▼</span>
+  </div>
+
+  <!-- INFO TABLE -->
+  <div class="section-title">ℹ️ App-Informationen</div>
+  <div class="info-table">
+    <div class="info-row"><span class="info-key">Entwickler</span><span class="info-val">Joy1221</span></div>
+    <div class="info-row"><span class="info-key">Version</span><span class="info-val">Early Access</span></div>
+    <div class="info-row"><span class="info-key">Aktualisiert</span><span class="info-val">Juni 2026</span></div>
+    <div class="info-row"><span class="info-key">Preis</span><span class="info-val">Kostenlos</span></div>
+    <div class="info-row"><span class="info-key">Altersfreigabe</span><span class="info-val">PEGI 3</span></div>
+    <div class="info-row"><span class="info-key">Kategorie</span><span class="info-val">Simulation & Aufbau</span></div>
+    <div class="info-row"><span class="info-key">Paketname</span><span class="info-val" style="font-size:11px;">com.joyschuler4.joyworld</span></div>
+  </div>
+
+  <!-- INSTALL AGAIN -->
+  <button class="btn-install" onclick="this.textContent='✓ Installiert'; this.style.background='#4caf50';" style="max-width:400px;display:block;margin:0 auto 40px;">
+    Installieren
+  </button>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <a href="#">Datenschutz</a>
+  <a href="#">Nutzungsbedingungen</a>
+  <a href="#">Info zu Google Play</a>
+  <br><br>
+  © 2026 Google LLC · Nachgebaut für JoyWorld Early Access
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Animate creatures on screenshot 3
+  document.querySelectorAll('.screenshot').forEach(ss => {
+    ss.addEventListener('click', () => {
+      ss.style.outline = '3px solid #a8c7fa';
+      setTimeout(() => ss.style.outline = '', 600);
+    });
+  });
+</script>
+</body>
+</html>
