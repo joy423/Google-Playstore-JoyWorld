@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Joy1221– Zugang freischalten</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0f1b4d 0%,#1a3a8f 50%,#e8f0ff 100%);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+.panel{
+  max-width:420px;width:90%;
+  background:linear-gradient(160deg,#1a56db 0%,#1e40af 40%,#fff 100%);
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 16px 48px rgba(10,30,100,.35);
+}
+.panel-header{padding:2rem 1.5rem 1.25rem;text-align:center}
+.logo{
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto .85rem;font-size:26px;
+}
+.panel-header h2{font-size:18px;font-weight:600;color:#fff;margin-bottom:5px}
+.panel-header p{font-size:13px;color:rgba(255,255,255,.75)}
+.steps{padding:1.25rem 1.25rem .5rem;display:flex;flex-direction:column;gap:12px}
+.step{
+  display:flex;align-items:center;gap:14px;padding:14px 16px;
+  border-radius:14px;border:1.5px solid rgba(26,86,219,.13);
+  background:#fff;transition:border-color .25s,background .25s;
+}
+.step.done{border-color:#16a34a;background:#f0fdf4}
+.step-icon{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:18px;
+}
+.step.yt  .step-icon{background:#fff0f0}
+.step.ig  .step-icon{background:#fff0fa}
+.step.done .step-icon{background:#dcfce7}
+.step-info{flex:1}
+.step-info .label{font-size:14px;font-weight:500;color:#1e293b}
+.step-info .sub{font-size:12px;color:#64748b;margin-top:2px}
+.action-btn{
+  display:inline-flex;align-items:center;gap:5px;margin-top:5px;
+  font-size:12px;font-weight:500;color:#1a56db;
+  background:none;border:none;cursor:pointer;padding:0;text-decoration:underline;
+}
+.action-btn:hover{opacity:.7}
+.lock-wrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lock-icon{font-size:22px;transition:transform .3s}
+.lock-label{font-size:10px;font-weight:500}
+.step:not(.done) .lock-icon,.step:not(.done) .lock-label{color:#94a3b8}
+.step.done .lock-icon,.step.done .lock-label{color:#16a34a}
+.panel-footer{padding:1rem 1.25rem 1.5rem;display:flex;flex-direction:column;gap:10px}
+.progress-bar-wrap{
+  background:rgba(26,86,219,.1);border-radius:99px;height:6px;overflow:hidden;margin:0 .25rem;
+}
+.progress-bar{
+  height:100%;border-radius:99px;background:#1a56db;
+  transition:width .5s cubic-bezier(.4,0,.2,1);width:0%;
+}
+.progress-text{font-size:12px;color:#64748b;text-align:center}
+.refresh-btn{
+  width:100%;padding:11px;border-radius:10px;
+  border:1.5px solid #dbeafe;background:#eff6ff;
+  font-size:14px;font-weight:500;color:#1a56db;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .15s,transform .1s;
+}
+.refresh-btn:hover{background:#dbeafe}
+.refresh-btn:active{transform:scale(.98)}
+.refresh-btn.spinning .ri{animation:spin .7s linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+.continue-btn{
+  width:100%;padding:13px;border-radius:10px;border:none;
+  background:linear-gradient(90deg,#1a56db,#2563eb);
+  color:#fff;font-size:15px;font-weight:500;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:opacity .15s,transform .1s;
+}
+.continue-btn:disabled{background:#e2e8f0;color:#94a3b8;cursor:not-allowed}
+.continue-btn:not(:disabled):hover{opacity:.88}
+.continue-btn:not(:disabled):active{transform:scale(.98)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="panel">
+  <div class="panel-header">
+    <div class="logo">🪼</div>
+    <h2>Joy1221 – Zugang freischalten</h2>
+    <p>Abonniere beide Kanäle um fortzufahren</p>
+  </div>
+
+  <div class="steps">
+    <div class="step yt" id="step-yt">
+      <div class="step-icon">
+        <!-- YouTube logo -->
+        <svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="26" height="18" rx="4" fill="#FF0000"/>
+          <polygon points="10.5,5 10.5,13 18,9" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="step-info">
+        <div class="label">YouTube abonnieren</div>
+        <div class="sub">@Jellycraft</div>
+        <button class="action-btn" onclick="openYT()">Zum Kanal ↗</button>
+      </div>
+      <div class="lock-wrap">
+        <span class="lock-icon" id="yt-lock">🔒</span>
+        <span class="lock-label" id="yt-label">Gesperrt</span>
+      </div>
+    </div>
+
+    <div class="step ig" id="step-ig">
+      <div class="step-icon">
+        <!-- Instagram gradient logo -->
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="ig-grad" cx="30%" cy="107%" r="130%">
+              <stop offset="0%" stop-color="#fdf497"/>
+              <stop offset="10%" stop-color="#fdf497"/>
+              <stop offset="30%" stop-color="#fd5949"/>
+              <stop offset="60%" stop-color="#d6249f"/>
+              <stop offset="90%" stop-color="#285AEB"/>
+            </radialGradient>
+          </defs>
+          <rect width="28" height="28" rx="7" fill="url(#ig-grad)"/>
+          <rect x="7" y="7" width="14" height="14" rx="4" stroke="#fff" stroke-width="1.8" fill="none"/>
+          <circle cx="14" cy="14" r="3.5" stroke="#fff" stroke-width="1.8" fill="none"/>
+          <circle cx="20" cy="8" r="1" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="step-info">
+        <div class="label">Instagram folgen</div>
+        <div class="sub">@jellycraft</div>
+        <button class="action-btn" onclick="openIG()">Zum Profil ↗</button>
+      </div>
+      <div class="lock-wrap">
+        <span class="lock-icon" id="ig-lock">🔒</span>
+        <span class="lock-label" id="ig-label">Gesperrt</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-footer">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="pbar"></div>
+    </div>
+    <div class="progress-text" id="prog-text">0 von 2 erledigt</div>
+    <button class="refresh-btn" onclick="checkStatus()">
+      <span class="ri">↻</span> Aktualisieren
+    </button>
+    <button class="continue-btn" id="continue-btn" disabled onclick="goToSite()">
+      ➜ Weiter zur Website
+    </button>
+  </div>
+</div>
+
+<script>
+const YT_URL = 'https://www.youtube.com/@Jellycraft';
+const IG_URL = 'https://www.instagram.com/jellycraft/';
+
+let ytDone=false, igDone=false, ytClicked=false, igClicked=false;
+
+function openYT(){
+  ytClicked=true;
+  window.open(YT_URL,'_blank');
+  setTimeout(()=>{ytDone=true;updateUI();},4000);
+}
+function openIG(){
+  igClicked=true;
+  window.open(IG_URL,'_blank');
+  setTimeout(()=>{igDone=true;updateUI();},4000);
+}
+function checkStatus(){
+  const btn=document.querySelector('.refresh-btn');
+  btn.classList.add('spinning');
+  setTimeout(()=>{
+    btn.classList.remove('spinning');
+    if(ytClicked) ytDone=true;
+    if(igClicked) igDone=true;
+    updateUI();
+  },700);
+}
+function updateUI(){
+  let count=0;
+  const ytStep=document.getElementById('step-yt');
+  const ytLock=document.getElementById('yt-lock');
+  const ytLbl=document.getElementById('yt-label');
+  if(ytDone){ytStep.classList.add('done');ytLock.textContent='🔓';ytLbl.textContent='Offen';count++;}
+  else{ytStep.classList.remove('done');ytLock.textContent='🔒';ytLbl.textContent='Gesperrt';}
+
+  const igStep=document.getElementById('step-ig');
+  const igLock=document.getElementById('ig-lock');
+  const igLbl=document.getElementById('ig-label');
+  if(igDone){igStep.classList.add('done');igLock.textContent='🔓';igLbl.textContent='Offen';count++;}
+  else{igStep.classList.remove('done');igLock.textContent='🔒';igLbl.textContent='Gesperrt';}
+
+  document.getElementById('pbar').style.width=(count/2*100)+'%';
+  const cont=document.getElementById('continue-btn');
+  const prog=document.getElementById('prog-text');
+  if(ytDone&&igDone){
+    cont.disabled=false;
+    prog.textContent='🎉 Beide erledigt! Du kannst jetzt weitergehen.';
+    launchConfetti();
+  } else {
+    cont.disabled=true;
+    prog.textContent=count+' von 2 erledigt';
+  }
+}
+function goToSite(){
+  if(ytDone&&igDone) window.location.href='https://joy423.github.io/Google-Playstore-JoyWorld/';
+}
+function launchConfetti(){
+  const canvas=document.getElementById('confetti');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const pieces=Array.from({length:90},()=>({
+    x:Math.random()*canvas.width,y:-10,r:5+Math.random()*7,
+    color:['#1a56db','#2563eb','#60a5fa','#fff','#16a34a','#fbbf24'][Math.floor(Math.random()*6)],
+    vx:(Math.random()-.5)*4,vy:3+Math.random()*5,
+    angle:Math.random()*360,va:(Math.random()-.5)*8
+  }));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle*Math.PI/180);
+      ctx.fillStyle=p.color;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.angle+=p.va;p.vy+=.05;
+    });
+    frame++;
+    if(frame<130) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
